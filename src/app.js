@@ -564,12 +564,13 @@
     slider.setAttribute('aria-label', 'Scrub through time');
     var spd = document.createElement('select'); spd.className = 'spd'; spd.setAttribute('aria-label', 'Playback speed');
     [['1×', 1], ['2×', 2], ['4×', 4]].forEach(function (o) { var op = document.createElement('option'); op.value = o[1]; op.textContent = o[0]; spd.appendChild(op); });
+    spd.value = '2';
     ctl.appendChild(btn); ctl.appendChild(rst); ctl.appendChild(slider); ctl.appendChild(spd);
     wrap.appendChild(ctl);
     wrap.appendChild(el('p', 'card-note', 'Each column is one month, April 2022 to December 2025. Dots stack in the order the rides happened. Drag the orange handle (or click anywhere on the chart) to scrub through time.'));
     p.appendChild(wrap);
 
-    var DUR = 40000, tNow = tStart, playing = false, last = 0, raf = 0, idx = 0, speed = 1;
+    var DUR = 40000, tNow = tStart, playing = false, last = 0, raf = 0, idx = 0, speed = 2;
     function bs(t) { var lo = 0, hi = dots.length; while (lo < hi) { var mid = (lo + hi) >> 1; if (dots[mid].t <= t) { lo = mid + 1; } else { hi = mid; } } return lo; }
     function update() {
       var n = bs(tNow);
